@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TDAC の書き方</title>
+<meta name="description" content="タイ入国カード TDAC の書き方の例（Chiangmai Thailand by UTMB 2026 遠征用）">
+<meta name="theme-color" content="#1f5a46">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#f5f1e8; --card:#fffdf8; --ink:#22201c; --sub:#6d675e; --line:#e3dccd;
+  --accent:#1f5a46; --accent-soft:#dcebe3; --gold:#b8862b; --gold-soft:#f5e7c8; --alert:#c4502d;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181a; --card:#1f2224; --ink:#ece8df; --sub:#a39d92; --line:#33373a;
+    --accent:#6fc39e; --accent-soft:#1f3a2f; --gold:#e0b357; --gold-soft:#3a3020; --alert:#f08a62;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181a; --card:#1f2224; --ink:#ece8df; --sub:#a39d92; --line:#33373a;
+  --accent:#6fc39e; --accent-soft:#1f3a2f; --gold:#e0b357; --gold-soft:#3a3020; --alert:#f08a62;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--accent);word-break:break-all}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+header{padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.back{font-size:13px;font-weight:600;text-decoration:none}
+h1{font-size:21px;margin:6px 0 2px}
+.sub{color:var(--sub);font-size:13px}
+section{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+h2{font-size:16px;margin:0 0 8px}
+h3{font-size:14px;margin:14px 0 6px;color:var(--gold)}
+p{margin:6px 0}
+ol,ul{margin:6px 0;padding-left:1.3em}
+li{margin:3px 0}
+.warn{background:var(--gold-soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.tip{background:var(--accent-soft);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:8px 16px;font-size:14px}
+:root[data-theme="dark"] .btn{color:#10261d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#10261d}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-top:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{width:42%;font-weight:600}
+th small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+td code,.v{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--accent-soft);border-radius:4px;padding:1px 5px;white-space:nowrap}
+td small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#10261d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#10261d}}
+.alert{color:var(--alert);font-weight:700}
+.foot{margin-top:18px;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html">← 持ち物リスト</a>
+    <h1>TDAC（タイ入国カード）の書き方</h1>
+    <div class="sub">Chiangmai Thailand by UTMB 2026 遠征用の記入例</div>
+  </header>
+
+  <section>
+    <h2>まず知っておくこと</h2>
+    <ul>
+      <li>登録は<b>無料</b>。公式サイトだけを使います（有料の代行サイトに注意）。</li>
+      <li>登録できるのは<b>タイ到着日の3日前から</b>です。<span id="window"></span></li>
+      <li>文字はすべて<b>パスポートと同じローマ字（半角英字）</b>で入力します。</li>
+      <li>送信すると QR コードが画面に出て、メールでも届きます。<b>スクショを撮っておく</b>（持ち物リストの「TDAC 登録完了画面」）。</li>
+      <li>便名・到着日・ホテルはあとから「Update Arrival Card」で直せます。<b>名前・パスポート番号・国籍・生年月日は直せない</b>ので、まちがえたら登録し直しです。</li>
+    </ul>
+    <a class="btn" href="https://tdac.immigration.go.th/arrival-card/#/home" target="_blank" rel="noopener">公式サイトを開く</a>
+  </section>
+
+  <section>
+    <h2>自分の便を選ぶ</h2>
+    <p class="sub">便によって「到着日」「便名」「1泊目の宿」が変わります。</p>
+    <div class="chips" id="routes"></div>
+    <div id="routeNote" class="tip"></div>
+  </section>
+
+  <section>
+    <h2>1. Personal Information（本人の情報）</h2>
+    <table>
+      <tr><th>Family Name<small>姓</small></th><td><code>YAMADA</code><small>パスポートどおり</small></td></tr>
+      <tr><th>First Name<small>名</small></th><td><code>TARO</code></td></tr>
+      <tr><th>Middle Name</th><td>空欄でOK</td></tr>
+      <tr><th>Passport No.</th><td><code>TZ1234567</code><small>0（ゼロ）と O（オー）、1 と I に注意</small></td></tr>
+      <tr><th>Nationality<small>国籍</small></th><td><code>JPN</code>（JAPANESE）</td></tr>
+      <tr><th>Date of Birth<small>生年月日</small></th><td><code>1980/05/20</code><small>年 → 月 → 日 の順で選ぶ</small></td></tr>
+      <tr><th>Occupation<small>職業</small></th><td><code>OFFICE WORKER</code><small>英語で短く。例 COMPANY EMPLOYEE、ENGINEER、RETIRED</small></td></tr>
+      <tr><th>Gender<small>性別</small></th><td>MALE ／ FEMALE</td></tr>
+      <tr><th>Visa No.</th><td>空欄でOK<small>ビザを取っていなければ書かない</small></td></tr>
+      <tr><th>Country / Territory of Residence<small>住んでいる国</small></th><td><code>JAPAN</code></td></tr>
+      <tr><th>City / State of Residence<small>住んでいる都市</small></th><td><code>TOKYO</code><small>都道府県か市をローマ字で（例 KANAGAWA、YOKOHAMA）</small></td></tr>
+      <tr><th>Phone No.</th><td><code>+81 9012345678</code><small>国番号 81 を選び、最初の 0 を取る</small></td></tr>
+    </table>
+    <div class="tip">「Retrieve with Passport」でパスポートを読み取ると自動で入ります。そのあと一つずつ見直してください。</div>
+  </section>
+
+  <section>
+    <h2>2. Trip Information（旅行の情報）</h2>
+    <h3>行き（タイに入る便）</h3>
+    <table id="tripTable"></table>
+    <h3>帰り（タイを出る便）</h3>
+    <table id="depTable"></table>
+    <p class="sub">帰りの欄は空欄でも登録できることがあります。わかっているなら入れておくと安心です。</p>
+  </section>
+
+  <section>
+    <h2>3. Accommodation（1泊目の宿）</h2>
+    <p class="sub">タイで<b>最初に泊まる場所</b>を書きます。そのあと移動しても、書くのは1泊目だけです。</p>
+    <table id="stayTable"></table>
+  </section>
+
+  <section>
+    <h2>4. Health Declaration（健康の申告）</h2>
+    <table id="healthTable"></table>
+    <p class="sub">最後に確認画面でメールアドレスを入れて送信 → QR コードをスクショ。</p>
+  </section>
+
+  <div class="warn">
+    <b>公式に書かれていないところ</b><br>
+    バンコクで国内線に乗り継いでチェンマイへ行く場合、どちらの便名を書くかは公式サイトに書かれていません。ここでは、<b>入国審査を受けるバンコクに着く国際線の便名</b>を例にしています。迷ったら、登録したあと「Update Arrival Card」で直せます。<br>
+    ホテルの Sub-district は、予約サイトでは「Suthep」が多いので例にしています。選択肢に出てこないときは、郵便番号 50200 で出てくるものを選んでください。
+  </div>
+
+  <div class="foot">
+    参考：<a href="https://tdac.immigration.go.th/arrival-card/#/home" target="_blank" rel="noopener">TDAC 公式</a>、
+    <a href="https://montmari-asia.com/en/blog/39048/" target="_blank" rel="noopener">MontMari</a>、
+    <a href="https://clevertourists.com/resources/thailand-digital-arrival-card-tdac-how-to-fill-out-guide" target="_blank" rel="noopener">Clever Tourists</a>、
+    <a href="https://www.chiangmaiorchid.com/" target="_blank" rel="noopener">Chiang Mai Orchid Hotel</a>。
+    フォームの見た目は変わることがあります。名前などは架空の例です。
+  </div>
+</div>
+<script>
+// 便ごとの記入例（便は flights.html と同じ。公開ページなので名前は出さない）
+const HOTEL = [
+  ["Type of Accommodation<small>宿の種類</small>", "<code>HOTEL</code>"],
+  ["Province<small>県</small>", "<code>CHIANG MAI</code>"],
+  ["District / Area<small>郡</small>", "<code>MUEANG CHIANG MAI</code>"],
+  ["Sub-District<small>町</small>", "<code>SUTHEP</code><small>出てこなければ郵便番号で出るものを選ぶ</small>"],
+  ["Post Code", "<code>50200</code>"],
+  ["Address<small>住所</small>", "<code>CHIANG MAI ORCHID HOTEL, 23 HUAY KAEW ROAD</code>"],
+];
+const ROUTES = [
+  { id:"tg683", label:"12/2 羽田 TG683", arrive:"2026/12/02", boarded:"JAPAN", flight:"TG683", from:"2026/11/29",
+    note:"バンコク（スワンナプーム）で入国審査 → 国内線でチェンマイへ。到着日はバンコクに着く <b>12/2</b>。",
+    dep:{date:"2026/12/06", flight:"（タイ国際航空のバンコク発 23:15 の便）", sub:"便名が未記入なら空欄でOK"} },
+  { id:"nh849", label:"12/3 0:05 羽田 NH849", arrive:"2026/12/03", boarded:"JAPAN", flight:"NH849", from:"2026/11/30",
+    note:"バンコクで入国審査 → TG102 でチェンマイへ。0:05 発なので到着日は <b>12/3</b>（羽田に行くのは 12/2 夜）。",
+    dep:{date:"2026/12/06", flight:"NH850"} },
+  { id:"tg661", label:"12/3 0:20 羽田 TG661", arrive:"2026/12/03", boarded:"JAPAN", flight:"TG661", from:"2026/11/30",
+    note:"バンコクで入国審査 → TG102 でチェンマイへ。到着日は <b>12/3</b>（羽田に行くのは 12/2 夜）。",
+    dep:{date:"2026/12/07", flight:"TG682", sub:"バンコク発 12/7 23:15"} },
+  { id:"uo", label:"12/3 1:55 羽田 UO629", arrive:"2026/12/03", boarded:"JAPAN", flight:"UO756", from:"2026/11/30",
+    note:"香港で乗り継ぎ、<b>チェンマイ空港で入国審査</b>。タイに入る便は香港→チェンマイの <b>UO756</b>。",
+    boardedSub:"乗り継ぎの香港ではなく、出発した国を選ぶ（ガイドの説明）。HONG KONG と書く人もいて、どちらでも入国はできている模様",
+    health:"<code>JAPAN</code>、<code>HONG KONG</code>",
+    dep:{date:"2026/12/07", flight:"UO755", sub:"チェンマイ発 19:40（ここで出国）"} },
+  { id:"tg643", label:"12/3 11:45 成田 TG643", arrive:"2026/12/03", boarded:"JAPAN", flight:"TG643", from:"2026/11/30",
+    note:"バンコクに 12/3 夕方に着き、チェンマイ行きは翌 12/4 の TG104。<span class=\"alert\">1泊目はバンコク</span>なので、宿の欄はバンコクで泊まる場所を書きます（下の例はチェンマイのホテル）。",
+    stayWarn:true,
+    dep:{date:"2026/12/07", flight:"TG676", sub:"バンコク発 12/7 8:00"} },
+];
+const LS = "cmutmb-tdac-route";
+let cur = ROUTES[0].id;
+try{ const s = localStorage.getItem(LS); if(ROUTES.some(r => r.id === s)) cur = s; }catch(e){}
+const row = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+const md = s => { const [y,m,d] = s.split("/"); return `${+m}/${+d}`; };
+function render(){
+  const r = ROUTES.find(x => x.id === cur);
+  document.getElementById("routes").innerHTML = ROUTES.map(x =>
+    `<button class="chip" data-id="${x.id}" aria-pressed="${x.id===cur}">${x.label}</button>`).join("");
+  document.querySelectorAll("#routes .chip").forEach(b => b.onclick = () => {
+    cur = b.dataset.id; try{ localStorage.setItem(LS, cur); }catch(e){} render(); });
+  document.getElementById("routeNote").innerHTML = r.note;
+  document.getElementById("window").innerHTML = `この便なら <b>${md(r.from)} から</b>登録できます。`;
+  document.getElementById("tripTable").innerHTML = [
+    row("Date of Arrival<small>タイに着く日（現地の日付）</small>", `<code>${r.arrive}</code>`),
+    row("Country / Territory where You Boarded<small>出発した国</small>", `<code>${r.boarded}</code>${r.boardedSub?`<small>${r.boardedSub}</small>`:""}`),
+    row("Purpose of Travel<small>目的</small>", "<code>HOLIDAY</code><small>観光（TOURISM）でも可。レース参加も観光でOK</small>"),
+    row("Mode of Travel", "<code>AIR</code>"),
+    row("Mode of Transport", "<code>COMMERCIAL FLIGHT</code><small>選択肢が出たら</small>"),
+    row("Flight No.<small>便名</small>", `<code>${r.flight}</code><small>${r.id==="uo"?"香港→チェンマイの便":"日本→バンコクの国際線"}</small>`),
+  ].join("");
+  document.getElementById("depTable").innerHTML = [
+    row("Date of Departure<small>タイを出る日</small>", `<code>${r.dep.date}</code>`),
+    row("Mode of Travel", "<code>AIR</code>"),
+    row("Flight No.", (r.dep.flight.startsWith("（") ? r.dep.flight : `<code>${r.dep.flight}</code>`) + (r.dep.sub ? `<small>${r.dep.sub}</small>` : "")),
+  ].join("");
+  document.getElementById("stayTable").innerHTML =
+    (r.stayWarn ? `<tr><td colspan="2" class="alert">この便はバンコクで1泊します。宿の欄はバンコクの宿に置き換えてください。</td></tr>` : "") +
+    HOTEL.map(([k, v]) => row(k, v)).join("");
+  document.getElementById("healthTable").innerHTML =
+    row("Countries visited within 14 days<small>到着前14日に滞在した国</small>", r.health || "<code>JAPAN</code>");
+}
+render();
+</script>
+</body>
+</html>

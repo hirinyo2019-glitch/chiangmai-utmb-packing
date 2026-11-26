@@ -84,6 +84,12 @@ label.item input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent
 .det{display:block;font-size:13px;color:var(--sub);margin-top:2px}
 li.done .ttl{color:var(--done);text-decoration:line-through}
 .newb{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--new);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.bag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:1px;white-space:nowrap}
+.bag.carry{background:var(--accent-soft);color:var(--accent)}
+.bag.suit{background:var(--gold-soft);color:var(--gold)}
+li.done .bag{opacity:.6}
+button.bag.edit{border:1px solid currentColor;cursor:pointer;font-family:inherit;font-size:12px;padding:2px 10px}
+button.bag.changed{outline:2px solid var(--new);outline-offset:1px}
 .hide-done li.done{display:none}
 .footer{margin-top:22px;color:var(--sub);font-size:13px;text-align:center}
 .tools{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
@@ -106,10 +112,12 @@ li.done .ttl{color:var(--done);text-decoration:line-through}
     <div class="subrow"><span class="sub">Chiangmai Thailand by UTMB 2026・大和練</span><span style="display:flex;gap:6px;flex:none"><a class="guide-link" href="flights.html">フライト →</a><a class="guide-link" href="races.html">レース情報 →</a></span></div>
     <div class="progress"><div class="bar"><i id="bar"></i></div><div class="count" id="count">– / –</div></div>
     <div class="controls" id="races"></div>
+    <div class="controls" id="bags"></div>
     <div class="controls">
       <button class="chip" id="hideDone" aria-pressed="false">準備済みを隠す</button>
     </div>
   </header>
+  <div id="editbar"></div>
   <div id="banners"></div>
   <div class="intro" id="intro"></div>
   <div id="list"><div class="sub" style="padding:20px 0">読み込み中…</div></div>
@@ -155,7 +163,8 @@ function parse(txt){
   const lines = txt.replace(/^﻿/, "").split(/\r?\n/);
   const doc = {title:"", intro:[], sections:[], footer:[]};
   let sec = null, group = "", races = null, lastItem = null, keyCount = {};
-  for(const raw of lines){
+  for(let ln = 0; ln < lines.length; ln++){
+    const raw = lines[ln];
     const line = raw.replace(/\s+$/, "");
     if(!line.trim()){ lastItem = null; continue; }
     if(/^━+$/.test(line.trim())) continue;
@@ -175,11 +184,14 @@ function parse(txt){
       sec.blocks.push({type:"race", races}); lastItem = null; continue;
     }
     if((m = line.match(/^□\s*(.+)$/))){
-      const text = m[1].trim();
+      // 「□ シューズ［手荷物］」の［］は入れる場所（手荷物／スーツケース）としてバッジで出す
+      let text = m[1].trim(), bag = "";
+      const bm = text.match(/[［\[](手荷物|スーツケース|預け入れ)[］\]]/);
+      if(bm){ bag = bm[1] === "預け入れ" ? "スーツケース" : bm[1]; text = text.replace(bm[0], "").trim(); }
       const base = sec.title.charAt(0) + "|" + (races ? races.join("/") + "|" : "") + text.split(/[（(]/)[0].trim();
       keyCount[base] = (keyCount[base]||0) + 1;
       const key = keyCount[base] > 1 ? base + "#" + keyCount[base] : base;
-      lastItem = {type:"item", key, text, details:[], races};
+      lastItem = {type:"item", key, text, bag, line:ln, details:[], races};
       sec.blocks.push(lastItem); continue;
     }
     if(lastItem && /^[\s　]/.test(line)){ lastItem.details.push(trimIndent(line)); continue; }
@@ -211,6 +223,9 @@ function details(ds){
       if(isGuideImg(next) && html.endsWith("</a></span>")){
         html = html.slice(0, -"</span>".length) +
           `<a class="imglink" href="${esc(next.slice(SITE.length))}" data-img>${esc(d)}</a></span>`;
+      }else if(next.startsWith(SITE) && /\.html$/i.test(next)){
+        // このアプリのページ（TDAC の書き方など）は同じ画面で開く
+        html += `<span class="det"><a href="${esc(next.slice(SITE.length))}">${esc(d)} →</a></span>`;
       }else html += `<span class="det"><a href="${esc(next)}" target="_blank" rel="noopener">${esc(d)}</a></span>`;
       i++;
     }else if(isUrl(d)){
@@ -220,12 +235,58 @@ function details(ds){
   return html;
 }
 
+// ---- 入れる場所の編集モード（PC のローカルサーバーで開いたときだけ。公開ページには出ない） ----
+const CAN_EDIT = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+let EDIT = false, PENDING = {};
+function bagBadge(b){
+  if(!b.bag && !EDIT) return "";
+  const carry = b.bag === "手荷物", label = b.bag ? (carry ? "🎒 手荷物" : "🧳 スーツケース") : "未設定";
+  const changed = PENDING[b.line] !== undefined ? " changed" : "";
+  return EDIT ? `<button type="button" class="bag edit ${carry?"carry":"suit"}${changed}" data-line="${b.line}">${label} ⇄</button>`
+              : `<span class="bag ${carry?"carry":"suit"}">${label}</span>`;
+}
+function editBar(){
+  const el = document.getElementById("editbar");
+  if(!CAN_EDIT){ el.innerHTML = ""; return; }
+  const n = Object.keys(PENDING).length;
+  el.innerHTML = EDIT
+    ? `<div class="banner">編集モード：バッジを押すと 手荷物 ⇄ スーツケース が切り替わります（変更 <b>${n}</b> 件）
+       <button class="chip" id="edSave" ${n?"":"disabled"}>ノート5に保存</button><button class="chip" id="edCancel">やめる</button></div>`
+    : `<div class="controls"><button class="chip" id="edOn">✏️ 入れる場所を編集</button></div>`;
+  const on = document.getElementById("edOn"); if(on) on.onclick = () => { EDIT = true; render(); };
+  const cancel = document.getElementById("edCancel");
+  if(cancel) cancel.onclick = () => { if(n && !confirm("変更を捨てますか？")) return; EDIT = false; PENDING = {}; start(); };
+  const sv = document.getElementById("edSave");
+  if(sv) sv.onclick = async () => {
+    sv.disabled = true;
+    try{
+      const res = await fetch("/save-bags", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({changes:PENDING})});
+      const r = await res.json();
+      if(!res.ok || !r.ok) throw new Error(r.error || res.status);
+      toast(`${r.updated} 件をノート5に保存しました`);
+      EDIT = false; PENDING = {}; start();
+    }catch(e){ alert("保存できませんでした: " + e.message + "\n（入れる場所を編集.bat で開いていますか？）"); sv.disabled = false; }
+  };
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest("button.bag.edit");
+  if(!btn) return;
+  e.preventDefault(); e.stopPropagation();
+  const line = +btn.dataset.line;
+  const it = DOC.sections.flatMap(s => s.blocks).find(b => b.type === "item" && b.line === line);
+  if(!it) return;
+  if(it.orig === undefined) it.orig = it.bag;
+  it.bag = it.bag === "手荷物" ? "スーツケース" : "手荷物";
+  if(it.bag === it.orig) delete PENDING[line]; else PENDING[line] = it.bag;
+  render();
+}, true);
+
 function allRaces(){
   const set = [];
   DOC.sections.forEach(s => s.blocks.forEach(b => { if(b.type==="race") b.races.forEach(r => { if(!set.includes(r)) set.push(r); }); }));
   return set;
 }
-const visibleFor = it => !state.race || !it.races || it.races.includes(state.race);
+const visibleFor = it => (!state.race || !it.races || it.races.includes(state.race)) && (!state.bag || !it.bag || it.bag === state.bag);
 
 function render(){
   document.getElementById("title").textContent = "チェンマイ持ち物リスト";
@@ -240,6 +301,13 @@ function render(){
     [["","すべて"], ...rs.map(r => [r, r])].map(([v,l]) =>
       `<button class="chip" data-race="${esc(v)}" aria-pressed="${state.race===v}">${esc(l)}</button>`).join("") + `</div>`;
   rc.querySelectorAll("[data-race]").forEach(b => b.onclick = () => { state.race = b.dataset.race; save(); render(); });
+
+  // 入れる場所（手荷物／スーツケース）で絞り込み
+  const bc = document.getElementById("bags");
+  bc.innerHTML = `<div class="label">入れる場所</div><div class="chiprow">` +
+    [["","すべて"], ["手荷物","🎒 手荷物"], ["スーツケース","🧳 スーツケース"]].map(([v,l]) =>
+      `<button class="chip" data-bag="${esc(v)}" aria-pressed="${(state.bag||"")===v}">${esc(l)}</button>`).join("") + `</div>`;
+  bc.querySelectorAll("[data-bag]").forEach(b => b.onclick = () => { state.bag = b.dataset.bag; save(); render(); });
 
   const listEl = document.getElementById("list");
   listEl.className = state.hideDone ? "hide-done" : "";
@@ -258,7 +326,7 @@ function render(){
         const done = !!state.checked[b.key];
         const isNew = NEWKEYS.has(b.key) && !done;
         html += `<li class="${done?"done":""}"><label class="item"><input type="checkbox" data-key="${esc(b.key)}" ${done?"checked":""}>` +
-          `<span class="itext"><span class="ttl">${linkify(b.text)}${isNew?'<span class="newb">NEW</span>':""}</span>` +
+          `<span class="itext"><span class="ttl">${linkify(b.text)}${bagBadge(b)}${isNew?'<span class="newb">NEW</span>':""}</span>` +
           details(b.details) + `</span></label></li>`;
       }
     });
@@ -281,6 +349,7 @@ function render(){
     const o = JSON.parse(sessionStorageGet("open") || "{}"); o[d.dataset.si] = d.open; sessionStorageSet("open", JSON.stringify(o));
   });
   document.getElementById("hideDone").setAttribute("aria-pressed", state.hideDone);
+  editBar();
   updateCounts();
 }
 
