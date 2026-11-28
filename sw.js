@@ -1,9 +1,9 @@
 // 圏外（機内・山の中）でも開けるように、アプリ本体とリストをキャッシュする
 // ネット優先: 電波があれば常に最新のリスト、なければ前回の内容
-const VERSION = "v14";
+const VERSION = "v15";
 const CACHE = "cmutmb-packing-" + VERSION;
 const CORE = ["./", "./index.html", "./races.html", "./flights.html", "./tdac.html", "./racepass.html", "./list.txt", "./guide.jpg", "./hotel-route.jpg", "./grab-howto.jpg",
-  "./maps/chiang_dao_160.png", "./maps/elephant_100.png", "./maps/hmong_50_day.png","./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
+  "./maps/chiang_dao_160.png", "./maps/elephant_100.png", "./maps/hmong_50_day.png", "./maps/chedi_20.png","./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>チェンマイ レース情報</title>
-<meta name="description" content="Chiangmai Thailand by UTMB 2026 CHIANG DAO 160 / ELEPHANT 100 / HMONG 50-DAY のスケジュール・関門・map・GPX">
+<meta name="description" content="Chiangmai Thailand by UTMB 2026 CHIANG DAO 160 / ELEPHANT 100 / HMONG 50-DAY / CHEDI 20 のスケジュール・関門・map・GPX">
 <meta name="theme-color" content="#1f5a46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -109,80 +109,94 @@ td.svc{text-align:left;font-size:11px;color:var(--sub)}
   </header>
 
   <section>
-    <h2>3レースのスケジュール</h2>
+    <h2>4レースのスケジュール</h2>
     <ul class="tl" id="timeline"></ul>
   </section>
 
   <div id="race"></div>
 
   <div class="footer">
-    出典: 公式サイト chiangmai.utmb.world の各レースページとタイムチャート（2026年10月23日時点）。<br>
+    出典: 公式サイト chiangmai.utmb.world の各レースページとタイムチャート（2026年11月28日時点）。<br>
+    11/26 に公式 GPX が更新され、CHIANG DAO 160・ELEPHANT 100・HMONG 50-DAY は A15 → A16 の区間が約6km 短くなりました（関門時刻は変わらず）。<br>
     変更されることがあるので、直前に公式ページも確認してください。
   </div>
 </div>
 <script>
-// 公式タイムチャート（TIME CHART 2026）から。services: W=水 S=軽食 F=食事 R=休憩 D=ドロップバッグ P=サポーター可, M0=救護なし
+// 公式ページ（2026/11/28 時点、11/26 更新の GPX）から。サービスと関門は公式タイムチャート（TIME CHART 2026）も参照。services: W=水 S=軽食 F=食事 R=休憩 D=ドロップバッグ P=サポーター可, M0=救護なし
 const RACES = [
-  {id:"CHIANG DAO 160", short:"160", km:173, dplus:9800, limit:"48時間",
+  {id:"CHIANG DAO 160", short:"160", km:167.3, dplus:9667, limit:"48時間",
    start:"12/4（金）10:00", startAt:"12-04 10:00", finishAt:"12-06 10:00", finish:"12/6（日）10:00",
    from:"Wat Tham Chiang Dao（チェンダオ）", to:"Chiang Mai PAO Park",
    map:"maps/chiang_dao_160.png",
    page:"https://chiangmai.utmb.world/races/CHIANGDAO160",
-   gpx:"https://pdf.utmb.world/raw/upload/v1790325226/thailand/GPX/2026/Chiang_Dao_160_Stations_af5020d931.gpx",
+   gpx:"https://pdf.utmb.world/raw/upload/v1795765729/thailand/GPX/2026/Chiang_Dao_160_Stations_26_11_2026_1e848116b7.gpx",
    chart:"https://img.utmb.world/image/upload/v1791343933/thailand/Time%20chart/TIME%20CHART%202026/Chiang_Dao_100_M_64f3903485.jpg",
    cps:[
-    ["START","Wat Tham Chiang Dao",0,430,0,"10:00","10:00","","D"],
-    ["A1","Khiri Kiang Dao Garden Home",9,450,230,"10:36","11:22","","W"],
-    ["A2","Ban Mae Mae School",23,750,1350,"12:08","14:33","","SP"],
-    ["A3","Pagia Highland Research Station",33,1560,2380,"13:18","17:19","4日 19:00","WF"],
-    ["A4","Meena Homestay Huay Kub Kab",43,1080,2780,"14:20","19:46","","S"],
-    ["A5","Suanta Sobkai Homestay",51,530,3000,"15:07","21:42","4日 23:00","WFRDP"],
-    ["A6","Doi Mon Ngo",65,1250,4190,"17:02","01:39","","S"],
-    ["A7","Mae Taeng Watershed Research Station",72,710,4340,"17:49","03:15","5日 04:00","WFRP"],
-    ["A8","Pha Taek Village",82,670,4830,"19:08","06:09","","S"],
-    ["A9","Wat Phraphutthabat Si Roi",92,1050,5530,"20:30","09:19","","WFRP"],
-    ["A10","Mae Ka Piang Village",100,740,5910,"21:45","11:45","5日 12:30","S"],
-    ["A11","Wat Pang Hai",110,860,6510,"22:48","14:40","5日 16:30","WFRDP"],
-    ["A12","Monjam",115,1280,7060,"23:40","16:45","","S"],
-    ["A13","Maesa Elephant Camp",130,520,7550,"01:21","20:46","5日 23:30","WFRP"],
-    ["A14","Chao Pho Luang Upatham 7 School",139,1010,8370,"02:50","00:16","","S"],
-    ["A15","Wat Doi Pui",149,1380,9240,"04:25","03:48","","WF M0"],
-    ["A16","Montha Than Waterfall",162,680,9640,"06:05","07:28","6日 07:30","S"],
-    ["FINISH","Chiang Mai PAO Park",173,320,9840,"07:15","10:00","6日 10:00","WFRD"]]},
-  {id:"ELEPHANT 100", short:"100", km:101, dplus:5500, limit:"28時間",
+    ["START","Wat Tham Chiang Dao",0,431,0,"10:00","10:00","","D"],
+    ["A1","Khiri Kiang Dao Garden Home",9.3,458,232,"10:37","11:24","","W"],
+    ["A2","Ban Mae Mae School",22.7,761,1354,"12:05","14:40","","SP"],
+    ["A3","Pagia Highland Research Station",32.8,1566,2379,"13:24","17:34","4日 19:00","WF"],
+    ["A4","Meena Homestay Huay Kub Kab",42.9,1060,2775,"14:26","20:01","","S"],
+    ["A5","Suanta Sobkai Homestay",51.1,527,3001,"15:17","22:02","4日 23:00","WFRDP"],
+    ["A6","Doi Mon Ngo",64.5,1248,4193,"17:17","02:07","","S"],
+    ["A7","Mae Taeng Watershed Research Station",71.5,712,4339,"18:04","03:46","5日 04:00","WFRP"],
+    ["A8","Pha Taek Village",82.5,666,4832,"19:24","06:46","","S"],
+    ["A9","Wat Phraphutthabat Si Roi",92.4,1056,5527,"20:49","10:01","","WFRP"],
+    ["A10","Mae Ka Piang Village",100.2,723,5914,"21:53","12:29","5日 12:30","S"],
+    ["A11","Wat Pang Hai",110.0,858,6509,"23:11","15:36","5日 16:30","WFRDP"],
+    ["A12","Monjam",115.7,1276,7058,"00:05","17:46","","S"],
+    ["A13","Maesa Elephant Camp",129.9,528,7551,"01:53","22:01","5日 23:30","WFRP"],
+    ["A14","Chao Pho Luang Upatham 7 School",139.2,1015,8382,"03:23","01:31","","S"],
+    ["A15","Wat Doi Pui",149.1,1400,9236,"05:02","05:11","","WF M0"],
+    ["A16","Montha Than Waterfall",156.4,687,9449,"06:03","07:24","6日 07:30","S"],
+    ["FINISH","Chiang Mai PAO Park",167.3,321,9667,"07:15","10:00","6日 10:00","WFRD"]]},
+  {id:"ELEPHANT 100", short:"100", km:95.0, dplus:5316, limit:"28時間",
    start:"12/4（金）8:00", startAt:"12-04 08:00", finishAt:"12-05 12:00", finish:"12/5（土）12:00",
    from:"Wat Nong Bua Noi", to:"Chiang Mai PAO Park",
    map:"maps/elephant_100.png",
    page:"https://chiangmai.utmb.world/races/ELEPHANT100",
-   gpx:"https://pdf.utmb.world/raw/upload/v1790325225/thailand/GPX/2026/Elephant_100_Stations_ddf2a67ffb.gpx",
+   gpx:"https://pdf.utmb.world/raw/upload/v1795765722/thailand/GPX/2026/Elephant_100_Stations_26_11_2026_175c3a494f.gpx",
    chart:"https://img.utmb.world/image/upload/v1791343933/thailand/Time%20chart/TIME%20CHART%202026/ELEPHANT_100_K_7fb0e67232.jpg",
    cps:[
-    ["START","Wat Nong Bua Noi",0,710,0,"08:00","08:20","","D"],
-    ["A18","Wat Ban Iek",9,670,380,"08:32","09:56","","W"],
-    ["A9","Wat Phraphutthabat Si Roi",20,1060,1180,"09:26","12:47","","WFRP"],
-    ["A10","Mae Ka Piang Village",28,730,1560,"10:08","15:01","4日 16:00","S"],
-    ["A11","Wat Pang Hai",38,860,2160,"11:00","17:37","4日 19:30","WFRP"],
-    ["A12","Monjam",43,1280,2710,"11:37","19:28","","S"],
-    ["A13","Mae Sa Elephant Camp",58,520,3200,"12:50","22:54","5日 01:30","WFRDP"],
-    ["A14","Chao Pho Luang Upatham 7 School",67,1020,4020,"13:57","02:19","","S"],
-    ["A15","Wat Doi Pui",77,1370,4890,"15:09","06:00","","WF"],
-    ["A16","Montha Than Waterfall",90,1350,5290,"16:30","09:43","5日 09:30","S"],
-    ["FINISH","Chiang Mai PAO Park",101,320,5490,"17:30","12:00","5日 12:00","WFRD"]]},
-  {id:"HMONG 50-DAY", short:"50", km:63, dplus:3000, limit:"16時間30分",
+    ["START","Wat Nong Bua Noi",0,364,0,"08:00","08:20","","D"],
+    ["A18","Wat Ban Iek",8.6,545,384,"08:33","10:01","","W"],
+    ["A9","Wat Phraphutthabat Si Roi",20.1,1057,1190,"09:32","13:04","","WFRP"],
+    ["A10","Mae Ka Piang Village",27.9,721,1570,"10:16","15:24","4日 16:00","S"],
+    ["A11","Wat Pang Hai",37.7,858,2158,"11:11","18:10","4日 19:30","WFRP"],
+    ["A12","Monjam",43.3,1276,2707,"11:50","20:05","","S"],
+    ["A13","Mae Sa Elephant Camp",57.5,528,3200,"13:10","23:55","5日 01:30","WFRDP"],
+    ["A14","Chao Pho Luang Upatham 7 School",66.8,1015,4031,"14:19","03:27","","S"],
+    ["A15","Wat Doi Pui",76.7,1400,4885,"15:38","07:19","","WF"],
+    ["A16","Montha Than Waterfall",84.1,687,5098,"16:26","09:33","5日 09:30","S"],
+    ["FINISH","Chiang Mai PAO Park",95.0,321,5316,"17:30","12:19","5日 12:00","WFRD"]]},
+  {id:"HMONG 50-DAY", short:"50", km:57.1, dplus:2960, limit:"16時間30分",
    start:"12/5（土）6:00", startAt:"12-05 06:00", finishAt:"12-05 22:30", finish:"12/5（土）22:30",
    from:"Chiang Mai PAO Park", to:"Chiang Mai PAO Park（周回）",
    map:"maps/hmong_50_day.png",
    page:"https://chiangmai.utmb.world/races/HMONG50-DAY",
-   gpx:"https://pdf.utmb.world/raw/upload/v1790325222/thailand/GPX/2026/Hmong_50_Stations_05756d913e.gpx",
+   gpx:"https://pdf.utmb.world/raw/upload/v1795765713/thailand/GPX/2026/Hmong_50_Stations_26_11_2026_1a89056ea9.gpx",
    chart:"https://img.utmb.world/image/upload/v1791343933/thailand/Time%20chart/TIME%20CHART%202026/Hmong_50k_day_f06178f11e.jpg",
+   note:"A13 の関門 11:00 は公式タイムチャート（画像）の値です。公式ページの表には出ていないので、念のため 11:00 として載せています。",
    cps:[
-    ["START","Chiang Mai PAO Park",0,320,0,"06:00","06:30","","D"],
-    ["A17","King Kong Landmark",9,1350,170,"06:22","07:53","","W"],
-    ["A13","Maesa Elephant Camp",19,1150,660,"06:59","10:20","5日 11:00","WF"],
-    ["A14","Chao Pho Luang Upatham 7 School",29,1020,1490,"07:48","13:22","5日 14:00","S"],
-    ["A15","Wat Doi Pui",39,1370,2340,"08:43","16:40","","WF"],
-    ["A16","Montha Than Waterfall",52,1350,2740,"09:44","20:26","5日 20:00","S"],
-    ["FINISH","Chiang Mai PAO Park",63,320,2950,"10:30","22:30","5日 22:30","WFD"]]}
+    ["START","Chiang Mai PAO Park",0,319,0,"06:00","06:30","","D"],
+    ["A17","King Kong Landmark",9.0,350,245,"06:26","08:06","","W"],
+    ["A13","Maesa Elephant Camp",19.4,523,760,"07:07","10:51","5日 11:00","WF"],
+    ["A14","Chao Pho Luang Upatham 7 School",29.0,1012,1644,"08:01","14:09","5日 14:00","S"],
+    ["A15","Wat Doi Pui",38.9,1392,2525,"09:02","17:54","","WF"],
+    ["A16","Montha Than Waterfall",46.2,687,2742,"09:40","20:14","5日 20:00","S"],
+    ["FINISH","Chiang Mai PAO Park",57.1,321,2960,"10:30","23:01","5日 22:30","WFD"]]},
+  {id:"CHEDI 20", short:"20", km:16.6, dplus:689, limit:"5時間",
+   start:"12/6（日）7:30", startAt:"12-06 07:30", finishAt:"12-06 12:30", finish:"12/6（日）12:30",
+   from:"Chiang Mai PAO Park", to:"Chiang Mai PAO Park（周回）",
+   map:"maps/chedi_20.png",
+   page:"https://chiangmai.utmb.world/races/CHEDI20",
+   gpx:"https://pdf.utmb.world/raw/upload/v1790325221/thailand/GPX/2026/Chedi_20_Stations_6c92674cfb.gpx",
+   chart:"https://img.utmb.world/image/upload/v1791343932/thailand/Time%20chart/TIME%20CHART%202026/Chedi_20_6f4473fd96.jpg",
+   note:"W3 の関門は、公式ページでは 9:00、公式タイムチャート（画像）では 9:30 です。早いほうの 9:00 で載せています。",
+   cps:[
+    ["START","Chiang Mai PAO Park",0,321,0,"07:30","07:30","","D"],
+    ["W3","Huay Tueng Thao Reservoir",7.4,357,176,"08:01","09:12","6日 09:00","S"],
+    ["FINISH","Chiang Mai PAO Park",16.6,319,689,"09:00","12:30","6日 12:30","WFD"]]}
 ];
 const PLANNER = "https://hirinyo2019-glitch.github.io/trail-race-planner/";
 // 予測アプリに GPX・スタート・関門を渡す（関門は "A3=19:00" の形。日付はアプリが前の関門から順に繰り上げる）
@@ -261,7 +275,8 @@ function race(){
       <tbody>${rows}</tbody>
     </table></div>
     <div class="legend">トイレ・救護は（記載がなければ）全エイドにあります。<b>ドロップ</b>＝預けた荷物を受け取れる所。
-      <a href="${esc(r.chart)}" target="_blank" rel="noopener">公式タイムチャート（画像）</a></div>
+      <a href="${esc(r.chart)}" target="_blank" rel="noopener">公式タイムチャート（画像）</a>
+      ${r.note ? `<br><b>※</b> ${esc(r.note)}` : ""}</div>
   </section>`;
   document.getElementById("mapLink").onclick = e => { e.preventDefault(); openViewer(r.map, r.id + " map"); };
 }
