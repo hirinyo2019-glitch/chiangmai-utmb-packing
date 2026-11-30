@@ -202,7 +202,10 @@ const PLANNER = "https://hirinyo2019-glitch.github.io/trail-race-planner/";
 // 予測アプリに GPX・スタート・関門を渡す（関門は "A3=19:00" の形。日付はアプリが前の関門から順に繰り上げる）
 function plannerUrl(r){
   const cutoffs = r.cps.filter(c => c[7]).map(c => `${c[0]}=${c[7].split(" ").pop()}`).join(",");
+  // 途中でドロップバッグを受け取れるエイド（START・FINISH は預け・受け取りなので除く）
+  const drops = r.cps.filter(c => c[0] !== "START" && c[0] !== "FINISH" && /D/.test(c[8] || "")).map(c => c[0]).join(",");
   const q = new URLSearchParams({gpx:r.gpx, name:`${r.id} 2026`, start:`2026-${r.startAt.replace(" ", "T")}`, cutoffs});
+  if(drops) q.set("drops", drops);
   return PLANNER + "?" + q.toString();
 }
 const SVC = {W:"水", S:"軽食", F:"食事", R:"休憩", D:"ドロップ", P:"サポート"};
