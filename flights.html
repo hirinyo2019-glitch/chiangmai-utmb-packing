@@ -90,6 +90,10 @@ h3{font-size:14px;margin:0;padding:10px 14px 2px;color:var(--sub)}
 .no{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--accent);color:var(--accent);border-radius:4px;padding:0 5px;margin-right:6px}
 .no.unk{border-color:var(--line);color:var(--sub);font-weight:400}
 .alert{color:var(--cut)}
+.fl.ev .tm{color:var(--accent)}
+.ev-tag{display:inline-block;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:0 5px;margin-right:6px}
+.fl.ev .what{display:block;margin-top:1px}
+.fl.ev .what a{color:var(--accent)}
 
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line);margin-top:6px}
 table{border-collapse:collapse;font-size:13px;min-width:100%}
@@ -220,7 +224,8 @@ const POINTS = {
       "<b>夜は 12/3 未明の便の人が羽田へ</b>（石瀬さん＝第2、井藤さん・タカさん・カナさん＝第3）。"],
   3: ["<b>石瀬さん 0:05・井藤さん 0:20</b> はほぼ同じ時刻に羽田を出発（ターミナルは別）。バンコクで同じ <b>TG102</b> に乗り、<b>8:45 に一緒にチェンマイ着</b>。",
       "その <b>1時間半あと（1:55）にタカさん・カナさん</b>が香港経由で出発。チェンマイ着は 9:50（井藤さん・石瀬さんの約1時間後）。",
-      "<b>大渕さんは昼に成田から</b>（11:45）。この日はバンコク泊。"],
+      "<b>大渕さんは昼に成田から</b>（11:45）。この日はバンコク泊。",
+      "チェンマイに着いたら<b>石瀬さん・井藤さんは空港でタカさん・カナさんを待ち</b>、合流後は時間がある人が一緒にホテル → 昼食 → 会場でゼッケン受け取り。<b>17:00 からスマイルキッチン</b>で食事（大和さん・高田さんたち9人）。"],
   4: ["<b>大渕さん</b>が 11:30 にチェンマイ着。これで全員そろう。",
       "100K（井藤さん・石瀬さん）8:00 スタート、100M（タカさん）10:00 スタート。"],
   5: ["HMONG 50-DAY（高田さん・大和さん・大渕さん・カナさん）6:00 スタート。"],
@@ -231,6 +236,22 @@ const POINTS = {
       "<b>タカさん・カナさん</b>は夜 19:40 にチェンマイを出発（香港経由）。<b>井藤さん</b>はバンコクで1日過ごし 23:15 発。"],
   8: ["朝 6:55 に<b>井藤さんは羽田</b>、<b>タカさん・カナさんは成田</b>に着いて全員帰国。"],
 };
+
+// 飛行機以外の行動予定（タイ時間）。tm = 表示する時刻、sort = 並べる時刻（tm が「ごろ」などのとき）
+const EVENTS = [
+  {day:3, tm:"8:45", sort:"8:46", ids:["ishise","ito"], tag:"空港で待つ",
+   what:"チェンマイ空港で<b>タカさん・カナさんを待つ</b>（9:50 着の UO756）。"},
+  {day:3, tm:"合流後", sort:"10:00", ids:["ishise","ito","taka","kana"], tag:"ホテルへ",
+   what:"合流したら、<b>時間がある人は一緒にホテルへ移動</b>。"},
+  {day:3, tm:"昼", sort:"12:00", ids:["ishise","ito","taka","kana"], tag:"昼食",
+   what:"時間がある人は一緒に、ホテルの近くで昼食。"},
+  {day:3, tm:"午後", sort:"13:30", ids:["ishise","ito","taka","kana"], tag:"ゼッケン",
+   what:"時間がある人は一緒に<b>レース会場（PAO Park）へ移動してゼッケンを受け取る</b>（受付 12:00–21:00）。<a href=\"racepass.html\">受付の手順・持っていくもの →</a>"},
+  // who を書いたときは名前をそのまま出す（GROUPS にいない人も含む）。ids は名前を選んだときの強調用
+  {day:3, tm:"17:00", sort:"17:00", ids:["takada","taka","kana","ito","ishise"], tag:"夕食",
+   who:"大和さん・高田さん・岩佐さん・外山さん・新井さん・タカさん・カナさん・井藤さん・石瀬さん",
+   what:"<a href=\"https://www.google.com/maps/search/?api=1&query=Smile+Kitchen+Japanese+Restaurant+Chiang+Mai\" target=\"_blank\" rel=\"noopener\"><b>スマイルキッチン（日本食）</b>📍地図</a>で、タイ・インドネシア駐在の日本人参加者のみなさんと食事。"},
+];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hm = s => { const [h,m] = s.split(":").map(Number); return h + m/60; };
@@ -294,10 +315,21 @@ function renderDays(){
   const all = [...map.values()].sort((x, y) => x.l.day - y.l.day || hm(x.l.dep) - hm(y.l.dep));
   let h = "";
   for(const d of [2,3,4,5,6,7,8]){
-    const items = all.filter(e => e.l.day === d);
+    const items = [
+      ...all.filter(e => e.l.day === d).map(e => ({ k: hm(e.l.dep), e })),
+      ...EVENTS.filter(v => v.day === d).map(v => ({ k: hm(v.sort), v })),
+    ].sort((a, b) => a.k - b.k);
     h += `<div class="day"><div class="day-h">12/${d}（${WD[d]}）<small>${d <= 4 ? "行き" : d >= 6 ? "帰り" : "レース"}</small></div>`;
     if(POINTS[d]) h += `<div class="point">${POINTS[d].map(p => `<p>${p}</p>`).join("")}</div>`;
-    for(const e of items){
+    for(const it of items){
+      if(it.v){
+        const v = it.v, dim = sel !== "all" && !v.ids.includes(sel);
+        const who = v.who || v.ids.map(id => GROUPS.find(g => g.id === id).name).join("・");
+        h += `<div class="fl ev${dim ? " dim" : ""}"><div class="tm">${esc(v.tm)}</div><div class="bd">
+          <span class="who">${esc(who)}</span><br><span class="ev-tag">${esc(v.tag)}</span><span class="what">${v.what}</span></div></div>`;
+        continue;
+      }
+      const e = it.e;
       const l = e.l;
       const no = l.no ? `<span class="no">${esc(l.no)}</span>` : `<span class="no unk">便名?</span>`;
       const next = l.arrDay && l.arrDay !== l.day ? `（12/${l.arrDay} 着）` : (hm(l.arr) < hm(l.dep) ? "（翌日着）" : "");
